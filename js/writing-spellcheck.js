@@ -140,10 +140,10 @@
     }
 
 
-
     confirmSentenceBtn.addEventListener("click", () => {
     if (window.ReadlyWriting) {
         window.ReadlyWriting.confirmSentence();
+        clearSuggestions();
     }
 });
 
