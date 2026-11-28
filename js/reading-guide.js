@@ -24,12 +24,14 @@
 
   // 글을 문장 목록으로 나눈다. 문장 뒤의 공백은 그 문장에 붙어 있다.
   function splitSentences(value) {
+    // 붙여 쓴 한글 문장의 경계를 보완하되 3.14, 파일명 등의 마침표는 유지한다.
+    const spaced = value.replace(/([가-힣][.!?。！？]+[”’」』"]?)(?=[가-힣])/gu, '$1 ');
     if ('Segmenter' in Intl) {
       const segmenter = new Intl.Segmenter(lang, { granularity: 'sentence' });
-      return Array.from(segmenter.segment(value), part => part.segment);
+      return Array.from(segmenter.segment(spaced), part => part.segment);
     }
     // Intl.Segmenter가 없는 브라우저: 문장 부호 뒤에 공백이 있을 때만 나눈다.
-    return value.match(/.+?(?:[.!?…]+(?=\s|$)\s*|$)/g) || [value];
+    return spaced.match(/.+?(?:[.!?…]+(?=\s|$)\s*|$)/g) || [spaced];
   }
 
   // 문장마다 <span class="sentence-item">으로 감싸서 결과 칸에 넣는다.

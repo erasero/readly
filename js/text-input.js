@@ -11,9 +11,12 @@
 
   function invalidate() {
     revision++;
+    status.classList.remove('upload-success');
     status.textContent = '';
   }
-  form.addEventListener('input', invalidate);
+  form.addEventListener('input', event => {
+    if (event.target !== form.elements.lang) invalidate();
+  });
   form.querySelector('.tabs').addEventListener('focusin', invalidate);
   input.addEventListener('input', () => {
     document.querySelector('.textarea-count').textContent = input.value.length + ' / 1,000자';
@@ -104,6 +107,7 @@
     const ticket = ++revision;
     const mode = form.querySelector('[aria-selected="true"]').id;
     const address = urlInput.value.trim();
+    status.classList.remove('upload-success');
     status.textContent = '텍스트를 확인하고 있어요…';
     try {
       let text = input.value;
@@ -117,8 +121,9 @@
       if (mode === 'tab-link') loadedLink = { address, text };
       if (mode === 'tab-file') loadedFile = { file, text };
       if (!submit) {
+        status.classList.toggle('upload-success', mode === 'tab-file');
         status.textContent = mode === 'tab-file'
-          ? file.name + ' 파일의 본문을 불러왔어요. 변환하기를 눌러 주세요.'
+          ? file.name + ' 파일이 정상적으로 업로드되었어요. 변환하기를 눌러 주세요.'
           : '본문을 불러왔어요. 변환하기를 눌러 주세요.';
         return;
       }
