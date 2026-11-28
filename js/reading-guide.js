@@ -22,9 +22,6 @@
   }
   const lang = ['ko', 'en'].includes(source.lang) ? source.lang : 'ko';
 
-  // 문단 구분 없이 이어서 보여 주므로 줄바꿈은 공백 하나로 바꾼다.
-  const text = source.text.replace(/\s*[\r\n]+\s*/g, ' ').trim();
-
   // 글을 문장 목록으로 나눈다. 문장 뒤의 공백은 그 문장에 붙어 있다.
   function splitSentences(value) {
     if ('Segmenter' in Intl) {
@@ -37,15 +34,16 @@
 
   // 문장마다 <span class="sentence-item">으로 감싸서 결과 칸에 넣는다.
   // CSS에서 문장 하나를 한 줄씩 보여 주므로, 문장 뒤 공백은 넣지 않는다.
-  const sentences = splitSentences(text)
-    .map(part => part.trim())
-    .filter(Boolean)
-    .map(body => {
+  const paragraphs = source.text.trim().split(/\r?\n[^\S\r\n]*\r?\n(?:\s*\r?\n)*/);
+  const sentences = paragraphs.flatMap((paragraph, paragraphIndex) =>
+    splitSentences(paragraph.replace(/\s+/g, ' ').trim()).map((body, sentenceIndex) => {
       const item = document.createElement('span');
       item.className = 'sentence-item';
-      item.textContent = body;
+      if (paragraphIndex > 0 && sentenceIndex === 0) item.classList.add('paragraph-start');
+      item.textContent = body.trim();
       return item;
-    });
+    })
+  );
   output.replaceChildren(...sentences);
   // 헷갈리는 글자 강조(confusable-letters.js)가 새로 넣은 글에 다시 색을 입히도록
   // 강조 스위치에 change 신호를 보낸다. (confusable-letters.js가 먼저 실행된 뒤 이 파일이 실행된다)
