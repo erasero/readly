@@ -228,8 +228,9 @@
 
 
 #reading-text.is-guided .sentence-item.is-current .word-item.is-current-word {
-  text-decoration: underline 3px var(--color-primary);
-  text-underline-offset: 0.25em;
+  border-radius: 4px;
+  background-color: var(--color-surface);
+  box-shadow: 0 0 0 2px var(--color-primary);
 }
 /* 읽기 가이드 */
 
@@ -402,4 +403,14 @@
     width: 1.75rem;
     height: 1.75rem;
   }
+}
+
+/* 소리로 듣기 버튼 아이콘: 읽는 중에는 일시정지 아이콘 (aria-pressed는 js/tts.js가 바꾼다) */
+#tts-play .tts-icon--pause,
+#tts-play[aria-pressed="true"] .tts-icon--play {
+  display: none;
+}
+
+#tts-play[aria-pressed="true"] .tts-icon--pause {
+  display: block;
 }

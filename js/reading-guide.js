@@ -131,17 +131,29 @@
     } else {
       currentWord = target;
       update();
+      // 같은 문장 안에서 단어만 옮긴 경우: TTS가 옮긴 단어부터 다시 읽도록 알린다.
+      output.dispatchEvent(new CustomEvent('readly:word-change', { detail: { index: current, word: currentWord } }));
     }
+  }
+
+  // index번 문장에서 단어마다 시작 글자 위치를 구한다. (TTS가 단어 위치를 맞출 때 쓴다)
+  function wordStarts(index) {
+    const text = sentences[index].textContent;
+    let start = 0;
+    return Array.from(wordsOf(index), word => {
+      start = text.indexOf(word.textContent, start);
+      const wordStart = start;
+      start += word.textContent.length;
+      return wordStart;
+    });
   }
 
   // TTS가 읽고 있는 글자 위치(charIndex)에 맞춰 지금 문장의 단어를 옮긴다.
   function followWord(charIndex) {
-    let start = 0;
+    const starts = wordStarts(current);
     let found = 0;
-    wordsOf(current).forEach((word, index) => {
-      start = sentences[current].textContent.indexOf(word.textContent, start);
+    starts.forEach((start, index) => {
       if (start <= charIndex) found = index;
-      start += word.textContent.length;
     });
     currentWord = found;
     update();
@@ -151,7 +163,9 @@
   window.readingGuide = {
     get count() { return sentences.length; },
     get current() { return current; },
+    get currentWord() { return currentWord; },
     textAt: index => sentences[index].textContent,
+    wordStart: (index, word) => wordStarts(index)[word] || 0,
     goTo,
     followWord,
   };
@@ -164,19 +178,14 @@
   document.querySelector('#word-prev')?.addEventListener('click', () => moveWord(-1));
   document.querySelector('#word-next')?.addEventListener('click', () => moveWord(1));
 
-  // 키보드: ↑ / ↓ 또는 Q / R은 문장 이동, ← / → 또는 W / E는 단어 이동.
-  // 한글 입력 상태에서도 되도록 글자(key)가 아니라 키 위치(code)로 확인한다.
-  // 입력 칸·슬라이더를 조작할 때는 무시한다.
+  // 키보드: ↑ / ↓는 문장 이동, ← / →는 단어 이동. 입력 칸·슬라이더를 조작할 때는 무시한다.
   const keyActions = {
     ArrowUp: () => move(-1),
-    KeyQ: () => move(-1),
     ArrowDown: () => move(1),
-    KeyR: () => move(1),
     ArrowLeft: () => moveWord(-1),
-    KeyW: () => moveWord(-1),
     ArrowRight: () => moveWord(1),
-    KeyE: () => moveWord(1),
   };
+  
   document.addEventListener('keydown', event => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.target.closest('input, select, textarea, [contenteditable="true"]')) return;
