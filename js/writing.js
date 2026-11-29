@@ -189,6 +189,7 @@ function confirmSentence() {
     // 글자 수 갱신
     updateCharCount();
     updateSentenceHighlight();
+    clearSuggestions();
 
     // 안내 문구 초기화
     sentenceHintText.textContent =

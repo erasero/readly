@@ -395,7 +395,8 @@
     window.ReadlySpellcheck = {
         renderHighlight,
         applyAccepted,
-        getSuggestionCount
+        getSuggestionCount,
+        clearSuggestions
     };
 
 
