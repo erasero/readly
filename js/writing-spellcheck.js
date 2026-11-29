@@ -57,8 +57,8 @@
     function renderSuggestions() {
         suggestionsList.replaceChildren();
 
-        suggestionsTitle.textContent =
-            `교정 제안 - ${suggestions.length}개`;
+        suggestionsTitle.querySelector("#suggestionsCount").textContent =
+    `- ${suggestions.length}개`;
 
         suggestionsEmpty.hidden = suggestions.length > 0;
 
