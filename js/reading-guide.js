@@ -25,10 +25,22 @@
   // 글을 문장 목록으로 나눈다. 문장 뒤의 공백은 그 문장에 붙어 있다.
   function splitSentences(value) {
     // 붙여 쓴 한글 문장의 경계를 보완하되 3.14, 파일명 등의 마침표는 유지한다.
-    const spaced = value.replace(/([가-힣][.!?。！？]+[”’」』"]?)(?=[가-힣])/gu, '$1 ');
+    const spaced = value.replace(/([가-힣][.!?。！？]+)(?=[가-힣])/gu, '$1 ');
     if ('Segmenter' in Intl) {
       const segmenter = new Intl.Segmenter(lang, { granularity: 'sentence' });
-      return Array.from(segmenter.segment(spaced), part => part.segment);
+      const parts = Array.from(segmenter.segment(spaced), part => part.segment)
+      //한글 문장 뒤에 영어 소문자가 오면 한 번 더 나눈다.
+        .flatMap(part => part.split(/(?<=[가-힣][.!?。！？]+)\s+(?=[a-z])/u));      
+      //따옴표 바로 뒤에 한글이 붙어 있으면 앞 문장에 다시 붙인다.
+      return parts.reduce((list, part) => {
+        const last = list[list.length - 1];
+        if (last && /[.!?。！？]["'”’」』]$/u.test(last) && /^[가-힣]/u.test(part)) {
+          list[list.length - 1] = last + part;
+        } else {
+          list.push(part);
+        }
+        return list;
+      }, []);
     }
     // Intl.Segmenter가 없는 브라우저: 문장 부호 뒤에 공백이 있을 때만 나눈다.
     return spaced.match(/.+?(?:[.!?…]+(?=\s|$)\s*|$)/g) || [spaced];

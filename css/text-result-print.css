@@ -1,0 +1,42 @@
+/* PDF 저장(인쇄) 전용 스타일 */
+@page {
+  margin: 20mm;
+}
+
+/* 글 외의 요소 숨기기 */
+.site-header,
+.site-footer,
+.tts-status,
+.text-result > :not(.reading) {
+  display: none !important;
+}
+
+/* 카드 모양 없애기 */
+.reading {
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+}
+
+#reading-text {
+  font-size: 16pt;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+/* 문장이 페이지 경계에서 잘리지 않게 */
+#reading-text .sentence-item {
+  padding-inline: 0;
+  break-inside: avoid;
+}
+
+/* 읽기 가이드를 켜 둔 상태여도 PDF에는 흐림/강조 없이 */
+#reading-text.is-guided .sentence-item,
+#reading-text.is-guided .sentence-item.is-current {
+  filter: none;
+  background: none;
+  color: inherit;
+}
