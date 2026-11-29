@@ -533,12 +533,61 @@
 }
 
 
+/* 개별 교정 항목 */
+.suggestions__item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    column-gap: 16px;
+
+    padding: 20px 16px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+/* 교정 내용 */
+.suggestions__content {
+    grid-column: 1;
+    min-width: 0;
+}
+
+/* 수정 전 → 수정 후 */
+.suggestions__change {
+    margin: 0;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* 교정 이유 */
+.suggestions__reason {
+    margin: 8px 0 0;
+    color: #777;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+/* 무시 버튼 */
+.suggestions__ignore {
+    grid-column: 2;
+    grid-row: 1;
+
+    position: static;
+    align-self: start;
+
+    min-width: 76px;
+    min-height: 44px;
+    padding: 0 14px;
+
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+
+
 /* =========================================
    태블릿 및 모바일 (1023px 이하)
 ========================================= */
 
 @media (max-width: 1023px) {
-
     /* 글쓰기 영역과 교정 제안 영역 세로 배치 */
     .writing-layout {
         grid-template-columns: minmax(0, 1fr);
@@ -570,8 +619,7 @@
    태블릿 (768px ~ 1023px)
 ========================================= */
 
-@media (min-width: 768px) and (max-width: 1199px) {
-
+@media (min-width: 768px) and (max-width: 1023px) {
     .editor {
         padding: 0 28px 28px;
     }
@@ -600,6 +648,11 @@
     .result__title {
         font-size: 26px;
     }
+}
+
+
+/* =========================================
+   태블릿 (768px ~ 1199px)
 
 }
 
@@ -609,7 +662,6 @@
 ========================================= */
 
 @media (max-width: 767px) {
-
     /* 전체 콘텐츠 */
     .writing {
         width: 100%;
@@ -621,13 +673,18 @@
         gap: 20px;
     }
 
-    /* 페이지 제목 */
+    /* 페이지 제목 및 설명 */
     .page-title-row {
         gap: 16px;
+        padding: 0 12px;
+        box-sizing: border-box;
     }
 
-    .feature-icon {
-        flex-shrink: 0;
+    .page-desc {
+        padding: 0 12px;
+        box-sizing: border-box;
+        font-size: 18px;
+        line-height: 1.6;
     }
 
     .page-title {
@@ -635,9 +692,8 @@
         line-height: 1.25;
     }
 
-    .page-desc {
-        font-size: 18px;
-        line-height: 1.6;
+    .feature-icon {
+        flex-shrink: 0;
     }
 
     /* 글쓰기 카드 */
@@ -648,17 +704,24 @@
     /* 자간 / 행간 조절 */
     .editor__toolbar {
         flex-wrap: wrap;
-        gap: 16px;
-        padding: 18px 0;
+        gap: 12px;
+        padding: 18px 16px;
+        box-sizing: border-box;
     }
 
     .editor__toolbar .range-field {
-        min-width: 0;
+        display: flex;
+        align-items: center;
         flex: 1;
+        min-width: 0;
+        gap: 8px;
     }
 
     .editor__toolbar .range {
+        flex: 1;
+        width: 100%;
         max-width: 100%;
+        min-width: 0;
     }
 
     /* 문장 입력 */
@@ -678,7 +741,7 @@
     .btn--md {
         min-height: 44px;
         padding: 0 12px;
-        font-size: 17px;
+        font-size: 15px;
     }
 
     .sentence-input__box textarea,
@@ -729,8 +792,8 @@
     }
 
     .result__body {
-        padding: 14px;
         min-height: 140px;
+        padding: 14px;
     }
 
     .result__list {
@@ -738,12 +801,12 @@
     }
 
     .result__empty {
-        font-size: 14px;
+        font-size: 16px;
     }
 
-    /* 교정 제안 */
+    /* 교정 제안 영역 */
     .suggestions {
-        padding: 20px;
+        padding: 20px 18px;
     }
 
     .suggestions__head {
@@ -751,55 +814,101 @@
         grid-template-areas:
             "title button"
             "legend legend";
-        column-gap: 10px;
-        row-gap: 12px;
+        column-gap: 12px;
+        row-gap: 8px;
     }
 
     .suggestions__title {
-        font-size: 21px;
+        grid-area: title;
+        font-size: 22px;
         line-height: 1.4;
     }
 
     .suggestions__head #confirmSentenceBtn {
-        padding: 8px 10px;
-        font-size: 14px;
+        grid-area: button;
+        min-width: 108px;
+        min-height: 52px;
+        padding: 0 22px;
+        font-size: 18px;
+        justify-self: end;
+        white-space: nowrap;
     }
 
+    /* 교정 제안 범례 */
     .suggestion-legend {
+        grid-area: legend;
+        display: flex;
         flex-wrap: wrap;
+        align-items: center;
         gap: 14px;
         margin-top: 0;
-        font-size: 14px;
+        font-size: 17px;
+    }
+
+    .suggestion-legend__item {
+        gap: 7px;
     }
 
     .suggestion-legend__color {
-        width: 12px;
-        height: 12px;
+        width: 13px;
+        height: 13px;
     }
 
+    /* 교정 제안 목록 */
     .suggestions__list {
         gap: 8px;
+        margin-top: 6px;
     }
 
     .suggestions__item {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
         gap: 8px;
-        padding: 12px 8px;
-        flex-wrap: wrap;
+        padding: 16px 10px;
     }
 
     .suggestions__content {
+        width: 100%;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .suggestions__change {
+        line-height: 1.5;
         overflow-wrap: anywhere;
     }
 
     .suggestions__reason {
+        margin-top: 6px;
         font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .suggestions__ignore {
+        position: static;
+        align-self: flex-end;
+        min-width: 64px;
+        min-height: 38px;
+        padding: 0 12px;
+        font-size: 15px;
     }
 
     .suggestions__empty {
-        padding: 18px 12px;
-        font-size: 14px;
+        margin-top: 12px;
+        padding: 16px 10px;
+        font-size: 16px;
     }
 
+    /* 모바일 버튼 터치 영역 */
+    .writing .btn {
+        font-size: 18px;
+    }
+
+    .writing .btn--sm {
+        min-height: 52px;
+        padding: 0 22px;
+    }
 }
 
 
@@ -808,7 +917,6 @@
 ========================================= */
 
 @media (max-width: 480px) {
-
     .writing {
         padding: 20px 8px;
     }
@@ -830,10 +938,6 @@
         padding: 0 16px 20px;
     }
 
-    .editor__toolbar {
-        gap: 12px;
-    }
-
     .editor__toolbar .range-field {
         font-size: 14px;
     }
@@ -844,7 +948,6 @@
 
     .sentence-input__head .btn {
         padding: 0 9px;
-        font-size: 13px;
     }
 
     .sentence-input__box textarea,
@@ -855,317 +958,6 @@
     .result__title {
         font-size: 20px;
     }
-
-    .result__actions button {
-        font-size: 13px;
-    }
-
-    .suggestions {
-        padding: 18px 14px;
-    }
-
-    .suggestions__title {
-        font-size: 19px;
-    }
-
-    .suggestions__head #confirmSentenceBtn {
-        font-size: 13px;
-        padding: 7px 8px;
-    }
-
-}
-
-@media (max-width: 767px) {
-
-    /* 제목과 설명글 좌우 여백 */
-    .page-title-row,
-    .page-desc {
-        padding-left: 12px;
-        padding-right: 12px;
-        box-sizing: border-box;
-    }
-
-    /* 자간 / 행간 슬라이더 좌우 여백 및 넘침 방지 */
-    .editor__toolbar {
-        padding-left: 16px;
-        padding-right: 16px;
-        box-sizing: border-box;
-        gap: 12px;
-    }
-
-    .editor__toolbar .range-field {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        flex: 1;
-        min-width: 0;
-    }
-
-    .editor__toolbar .range {
-        flex: 1;
-        width: 100%;
-        min-width: 0;
-    }
 }
 
 
-/* =========================================
-   태블릿: 일괄 적용 버튼 오른쪽 위 정렬
-========================================= */
-
-@media (min-width: 768px) and (max-width: 1199px) {
-
-    .suggestions__head {
-        align-items: start;
-    }
-
-    .suggestions__head #confirmSentenceBtn {
-        align-self: start;
-        justify-self: end;
-        margin-top: 0;
-    }
-    .suggestions__list {
-        margin-top: 0;
-    }
-
-}
-
-/* =========================================
-   모바일: 교정 제안 영역 간격 및 버튼 조정
-========================================= */
-
-@media (max-width: 767px) {
-
-    /* 교정 제안 카드 내부 여백 */
-    .suggestions {
-        padding: 20px 18px;
-    }
-
-    /* 제목과 일괄 적용 버튼 */
-    .suggestions__head {
-        column-gap: 12px;
-        row-gap: 8px;
-    }
-
-    .suggestions__title {
-        font-size: 22px;
-    }
-
-    /* 범례 */
-    .suggestion-legend {
-        margin-top: 0;
-        gap: 14px;
-        font-size: 17px;
-    }
-
-    .suggestion-legend__item {
-        gap: 7px;
-    }
-
-    .suggestion-legend__color {
-        width: 13px;
-        height: 13px;
-    }
-
-    /* 일괄 적용 버튼 */
-    .suggestions__head #confirmSentenceBtn {
-        min-width: 108px;
-        min-height: 48px;
-        padding: 0 22px;
-        font-size: 18px;
-        justify-self: end;
-    }
-
-    /* 교정 제안 목록 */
-    .suggestions__list {
-        margin-top: 6px;
-        gap: 8px;
-    }
-
-    /* 교정 제안이 없을 때 */
-    .suggestions__empty {
-        margin-top: 12px;
-        padding: 16px 10px;
-        font-size: 16px;
-    }
-
-    /* 전체 버튼 글자 크기 확대 */
-    .writing .btn {
-        font-size: 17px;
-    }
-
-    /* 작은 버튼도 터치하기 편하도록 조정 */
-    .writing .btn--sm {
-        min-height: 52px;
-        padding: 0 22px;
-    }
-}
-
-/* =========================================
-   태블릿: 교정 내용 → 설명 → 무시 버튼
-========================================= */
-
-@media (min-width: 768px) and (max-width: 1199px) {
-
-    .suggestions__item {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 10px;
-        padding: 20px 16px;
-    }
-
-    .suggestions__content {
-        width: 100%;
-        min-width: 0;
-    }
-
-    .suggestions__change {
-        line-height: 1.5;
-        overflow-wrap: normal;
-        word-break: keep-all;
-    }
-
-    .suggestions__reason {
-        margin-top: 8px;
-        line-height: 1.5;
-    }
-
-    .suggestions__ignore {
-        position: static;
-        align-self: flex-end;
-        min-width: 76px;
-        min-height: 44px;
-        padding: 0 16px;
-        font-size: 16px;
-    }
-}
-
-
-/* =========================================
-   모바일: 자연스러운 줄바꿈 + 작은 버튼
-========================================= */
-
-@media (max-width: 767px) {
-
-    .suggestions__item {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 8px;
-        padding: 16px 10px;
-    }
-
-    .suggestions__content {
-        width: 100%;
-        min-width: 0;
-    }
-
-    .suggestions__change {
-        line-height: 1.5;
-        overflow-wrap: anywhere;
-    }
-
-    .suggestions__reason {
-        margin-top: 6px;
-        line-height: 1.5;
-    }
-
-    .suggestions__ignore {
-        position: static;
-        align-self: flex-end;
-        min-width: 64px;
-        min-height: 38px;
-        padding: 0 12px;
-        font-size: 15px;
-    }
-}
-
-
-
-
-/* =========================================
-   태블릿: 교정 내용 → 설명 → 무시 버튼
-========================================= */
-
-@media (min-width: 768px) and (max-width: 1199px) {
-
-    .suggestions__item {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 10px;
-        padding: 20px 16px;
-    }
-
-    .suggestions__content {
-        width: 100%;
-        min-width: 0;
-    }
-
-    .suggestions__change {
-        line-height: 1.5;
-        overflow-wrap: normal;
-        word-break: keep-all;
-    }
-
-    .suggestions__reason {
-        margin-top: 8px;
-        line-height: 1.5;
-    }
-
-    .suggestions__ignore {
-        position: static;
-        align-self: flex-end;
-        min-width: 76px;
-        min-height: 44px;
-        padding: 0 16px;
-        font-size: 16px;
-    }
-}
-
-
-/* =========================================
-   모바일: 자연스러운 줄바꿈 + 작은 버튼
-========================================= */
-
-@media (max-width: 767px) {
-
-    .suggestions__item {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 8px;
-        padding: 16px 10px;
-    }
-
-    .suggestions__content {
-        width: 100%;
-        min-width: 0;
-    }
-
-    .suggestions__change {
-        line-height: 1.5;
-        overflow-wrap: anywhere;
-    }
-
-    .suggestions__reason {
-        margin-top: 6px;
-        line-height: 1.5;
-    }
-
-    .suggestions__ignore {
-        position: static;
-        align-self: flex-end;
-        min-width: 64px;
-        min-height: 38px;
-        padding: 0 12px;
-        font-size: 15px;
-    }
-}
-
-#voiceInputBtn.is-recording {
-    background-color: #eaf2ff;
-    border-color: #4385d8;
-    color: #2766b5;
-}
