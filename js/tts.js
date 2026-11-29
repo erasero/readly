@@ -108,7 +108,8 @@
     setPlaying(true);
     // 끝까지 다 읽은 뒤 다시 누르면 처음부터, 아니면 지금 문장의 지금 단어부터 읽는다.
     const start = finished ? 0 : guide.current;
-    const word = finished ? 0 : guide.currentWord;
+    // 현재 단어 표시가 꺼져 있으면 지금 문장의 처음부터 읽는다.
+    const word = finished || !guide.showsWord ? 0 : guide.currentWord;
     finished = false;
     speak(start, word);
   }

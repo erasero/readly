@@ -4,8 +4,11 @@
 (() => {
   const output = document.querySelector('#reading-text');
   const guideToggle = document.querySelector('#reading-guide');
+  const wordToggle = document.querySelector('#word-highlight'); // 현재 단어 표시 스위치
   const prevButton = document.querySelector('.arrow-btn--left');
   const nextButton = document.querySelector('.arrow-btn--right');
+  const wordPrevButton = document.querySelector('#word-prev'); // 단어 이동 버튼(오지우님이 만들 예정). 없으면 null
+  const wordNextButton = document.querySelector('#word-next');
   if (!output || !guideToggle || !prevButton || !nextButton) return;
 
   // 입력 화면이 넘겨준 글과 언어
@@ -86,9 +89,21 @@
     return sentences[index].querySelectorAll('.word-item');
   }
 
+    // 현재 단어 표시가 켜져 있는지. 읽기 가이드가 꺼져 있으면 항상 꺼진 것으로 본다.
+  function showsWord() {
+    return guideToggle.checked && (!wordToggle || wordToggle.checked);
+  }
+
   // 지금 문장·지금 단어 표시와 가이드 켜짐 상태를 화면에 반영한다.
   function update() {
     output.classList.toggle('is-guided', guideToggle.checked);
+    output.classList.toggle('shows-word', showsWord());
+    if (wordToggle) wordToggle.disabled = !guideToggle.checked;
+      // 쓸 수 없는 이동 버튼은 흐리게(누를 수 없게) 한다.
+    prevButton.disabled = !guideToggle.checked;
+    nextButton.disabled = !guideToggle.checked;
+    if (wordPrevButton) wordPrevButton.disabled = !showsWord();
+    if (wordNextButton) wordNextButton.disabled = !showsWord();
     sentences.forEach((item, index) => {
       const isCurrent = index === current;
       item.classList.toggle('is-current', isCurrent);
@@ -122,7 +137,7 @@
 
   // 버튼·키로 지금 단어를 step만큼 옮긴다. 문장 끝을 넘어가면 다음(앞) 문장으로 간다.
   function moveWord(step) {
-    if (!guideToggle.checked) return;
+    if (!showsWord()) return;
     const target = currentWord + step;
     if (target < 0) {
       if (current > 0) goTo(current - 1, 'guide', Infinity);
@@ -164,6 +179,7 @@
     get count() { return sentences.length; },
     get current() { return current; },
     get currentWord() { return currentWord; },
+    get showsWord() { return showsWord(); },
     textAt: index => sentences[index].textContent,
     wordStart: (index, word) => wordStarts(index)[word] || 0,
     goTo,
@@ -172,11 +188,17 @@
 
   prevButton.addEventListener('click', () => move(-1));
   nextButton.addEventListener('click', () => move(1));
-  guideToggle.addEventListener('change', update);
+  // 읽기 가이드를 켜면 현재 단어 표시도 켜지고, 끄면 함께 꺼진다.
+  guideToggle.addEventListener('change', () => {
+    if (wordToggle) wordToggle.checked = guideToggle.checked;
+    update();
+  });
+  wordToggle?.addEventListener('change', update);
+  if (wordToggle && !guideToggle.checked) wordToggle.checked = false;
 
   // 단어 이동 버튼(오지우님이 만들 예정). 아직 없으면 건너뛴다.
-  document.querySelector('#word-prev')?.addEventListener('click', () => moveWord(-1));
-  document.querySelector('#word-next')?.addEventListener('click', () => moveWord(1));
+  wordPrevButton?.addEventListener('click', () => moveWord(-1));
+  wordNextButton?.addEventListener('click', () => moveWord(1));
 
   // 키보드: ↑ / ↓는 문장 이동, ← / →는 단어 이동. 입력 칸·슬라이더를 조작할 때는 무시한다.
   const keyActions = {
@@ -185,7 +207,7 @@
     ArrowLeft: () => moveWord(-1),
     ArrowRight: () => moveWord(1),
   };
-  
+
   document.addEventListener('keydown', event => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.target.closest('input, select, textarea, [contenteditable="true"]')) return;

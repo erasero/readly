@@ -42,7 +42,7 @@
 }
 
 /* 지금 단어 강조도 PDF에는 넣지 않는다 */
-#reading-text.is-guided .sentence-item.is-current .word-item.is-current-word {
+#reading-text.is-guided.shows-word .sentence-item.is-current .word-item.is-current-word {
   background: none;
   box-shadow: none;
 }
