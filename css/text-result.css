@@ -125,6 +125,13 @@
   gap: 0.75rem;
 }
 
+/* 앞/뒤 단어 버튼 줄 (문장 버튼 아래) */
+.player-controls__words {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
 .btn--xl {
   grid-column: 1 / -1;
   grid-row: 1;
@@ -280,7 +287,8 @@
     width: 9.375rem;
   }
 
-  .player-controls__main {
+  .player-controls__main,
+  .player-controls__words {
     display: flex;
     justify-content: center;
     gap: 1rem;
@@ -352,6 +360,11 @@
     justify-self: start;
   }
 
+  /* 단어 버튼 줄은 재생 버튼 줄 아래 가운데 칸 */
+  .player-controls__words {
+    grid-column: 2;
+  }
+
   .btn--xl {
     min-width: 15rem;
   }
@@ -393,7 +406,8 @@
     --arrow-w: 18.75rem;
   }
 
-  .player-controls__main {
+  .player-controls__main,
+  .player-controls__words {
     gap: 1.25rem;
   }
 
