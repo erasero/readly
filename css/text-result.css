@@ -202,6 +202,12 @@
   background-color: var(--color-primary-soft);
   color: var(--color-ink);
 }
+
+
+#reading-text.is-guided .sentence-item.is-current .word-item.is-current-word {
+  text-decoration: underline 3px var(--color-primary);
+  text-underline-offset: 0.25em;
+}
 /* 읽기 가이드 */
 
 /* 소리로 듣기(TTS) 안내 문구 (js/tts.js) */

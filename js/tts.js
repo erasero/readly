@@ -84,6 +84,12 @@
       }
     });
 
+    // 읽는 단어 위치를 알려 주면 읽기 가이드의 지금 단어도 따라간다. (음성에 따라 알려 주지 않을 수 있다)
+    next.addEventListener('boundary', event => {
+      if (utterance !== next || event.name !== 'word') return;
+      guide.followWord(event.charIndex);
+    });
+    
     next.addEventListener('error', event => {
       if (utterance !== next) return;
       // 멈춤·다른 문장으로 이동할 때 생기는 중단은 오류가 아니다.
