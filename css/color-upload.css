@@ -1,105 +1,287 @@
+
 /* 색상 변환 - 업로드 */
+
+/* =========================
+   Mobile First
+   ========================= */
+
 .upload-layout {
   display: grid;
-  grid-template-columns: 900fr 480fr;
-  gap: 28px;
-  margin-top: 36px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: var(--section-gap);
+  width: 100%;
 }
 
-.upload-card .dropzone {
-  min-height: 390px;
-}
-
+/* 파일 업로드 카드 */
 .upload-card {
   display: flex;
   flex-direction: column;
-  gap: 22px;
-  padding: 32px;
+  min-width: 0;
+  gap: 1rem;
+  padding: 1rem;
 }
 
+.upload-card .dropzone {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--dropzone-height);
+  padding: 1.5rem 0.75rem;
+}
+
+.dropzone__title {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.dropzone .btn {
+  max-width: 100%;
+}
+
+/* 선택된 파일 정보 */
 .selected-file {
   display: flex;
   align-items: center;
-  gap: 22px;
-  padding: 22px 24px;
-  border-radius: 14px;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: var(--radius-control);
   background-color: var(--color-bg);
 }
 
 .selected-file__icon {
-  width: 70px;
-  height: 70px;
-  border-radius: 14px;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-control);
+  flex-shrink: 0;
 }
 
 .selected-file__icon svg {
-  width: 38px;
-  height: 38px;
+  width: 55%;
+  height: 55%;
+}
+
+.selected-file__info {
+  flex: 1;
+  min-width: 0;
 }
 
 .selected-file__name {
-  font-size: 28px;
+  font-size: var(--fs-small);
   font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
 .selected-file__meta {
   font-size: var(--fs-caption);
   color: var(--color-muted);
+  overflow-wrap: anywhere;
 }
 
 .selected-file__remove {
   margin-left: auto;
-  padding: 8px 12px;
+  padding: 0.5rem 0.75rem;
   border: 0;
   background: none;
   font-size: var(--fs-caption);
   color: var(--color-body);
+  flex-shrink: 0;
 }
 
+/* 색각 유형 선택 카드 */
 .option-card {
   display: flex;
   flex-direction: column;
-  padding: 36px 32px 32px;
+  min-width: 0;
+  gap: 1rem;
+  padding: 1rem;
 }
 
 .option-card__title {
-  font-size: 32px;
+  font-size: var(--fs-card-title);
   font-weight: 700;
 }
 
+/* 색각 유형 선택 */
 .radio-group {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  margin-top: 28px;
+  gap: 0.75rem;
 }
 
 .radio {
   display: flex;
   align-items: center;
-  gap: 14px;
-  font-size: 28px;
+  gap: 0.625rem;
+  font-size: var(--fs-small);
   cursor: pointer;
 }
 
 .radio input {
-  width: 24px;
-  height: 24px;
+  width: 1.25rem;
+  height: 1.25rem;
   margin: 0;
+  flex-shrink: 0;
   accent-color: var(--color-primary);
 }
 
+/* 안내 문구 */
 .option-card__note {
-  margin-top: 32px;
-  padding: 20px;
+  padding: 1rem;
   border-radius: var(--radius-control);
   background-color: var(--color-bg);
   font-size: var(--fs-caption);
   color: var(--color-body);
 }
 
+/* 변환하기 버튼 */
 .option-card__submit {
+  width: 100%;
   margin-top: auto;
-  min-height: 76px;
+  min-height: var(--control-height);
   font-size: var(--fs-body);
+}
+
+
+/* =========================
+   Tablet - 768px 이상
+   ========================= */
+
+@media (min-width: 768px) {
+  .upload-layout {
+    gap: 1.5rem;
+  }
+
+  .upload-card {
+    gap: 1.25rem;
+    padding: 1.5rem;
+  }
+
+  .upload-card .dropzone {
+    min-height: var(--dropzone-height);
+    padding: 2rem 1rem;
+  }
+
+  .selected-file {
+    gap: 1rem;
+    padding: 1.25rem;
+    flex-wrap: nowrap;
+  }
+
+  .selected-file__icon {
+    width: 3.75rem;
+    height: 3.75rem;
+  }
+
+  .option-card {
+    gap: 1.25rem;
+    padding: 1.5rem;
+  }
+
+  .radio-group {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .radio {
+    flex: 1 1 10rem;
+  }
+
+  .option-card__submit {
+    min-height: 3.75rem;
+  }
+}
+
+
+/* =========================
+   Desktop - 1024px 이상
+   ========================= */
+
+@media (min-width: 1024px) {
+  .upload-layout {
+    grid-template-columns:
+      minmax(0, 1.875fr)
+      minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .upload-card {
+    gap: 1.375rem;
+    padding: 1.5rem;
+  }
+
+  .upload-card .dropzone {
+    min-height: 21rem;
+  }
+
+  .option-card {
+    gap: 1.5rem;
+    padding: 1.5rem;
+  }
+
+  .radio-group {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 1.125rem;
+  }
+
+  .radio {
+    flex: none;
+    gap: 0.875rem;
+  }
+
+  .radio input {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .option-card__submit {
+    min-height: 4rem;
+  }
+}
+
+
+/* =========================
+   Large Desktop - 1440px 이상
+   ========================= */
+
+@media (min-width: 1440px) {
+  .upload-card {
+    padding: 2rem;
+  }
+
+  .upload-card .dropzone {
+    min-height: 24.375rem;
+  }
+
+  .selected-file {
+    gap: 1.375rem;
+    padding: 1.375rem 1.5rem;
+  }
+
+  .selected-file__icon {
+    width: 4.375rem;
+    height: 4.375rem;
+  }
+
+  .selected-file__name {
+    font-size: 1.75rem;
+  }
+
+  .option-card {
+    padding: 2.25rem 2rem 2rem;
+  }
+
+  .option-card__title {
+    font-size: 2rem;
+  }
+
+  .radio {
+    font-size: 1.75rem;
+  }
+
+  .option-card__submit {
+    min-height: 4.75rem;
+  }
 }
