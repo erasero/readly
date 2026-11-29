@@ -5,8 +5,8 @@
   const output = document.querySelector('#reading-text');
   const guideToggle = document.querySelector('#reading-guide');
   const wordToggle = document.querySelector('#word-highlight'); // 현재 단어 표시 스위치
-  const prevButton = document.querySelector('.arrow-btn--left');
-  const nextButton = document.querySelector('.arrow-btn--right');
+  const prevButton = document.querySelector('#sentence-prev');
+  const nextButton = document.querySelector('#sentence-next');
   const wordPrevButton = document.querySelector('#word-prev'); // 앞/뒤 단어 버튼
   const wordNextButton = document.querySelector('#word-next');
   if (!output || !guideToggle || !prevButton || !nextButton) return;
