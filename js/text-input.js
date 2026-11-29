@@ -6,19 +6,24 @@
   const status = document.querySelector('#input-status');
   const limit = input.maxLength;
   let loadedLink;
+  let loadedFile;
   let revision = 0;
 
   function invalidate() {
     revision++;
+    status.classList.remove('upload-success');
     status.textContent = '';
   }
-  form.addEventListener('input', invalidate);
+  form.addEventListener('input', event => {
+    if (event.target !== form.elements.lang) invalidate();
+  });
   form.querySelector('.tabs').addEventListener('focusin', invalidate);
   input.addEventListener('input', () => {
     document.querySelector('.textarea-count').textContent = input.value.length + ' / 1,000자';
   });
   fileInput.addEventListener('change', () => {
-    status.textContent = fileInput.files[0]?.name || '';
+    loadedFile = undefined;
+    if (fileInput.files.length) process(false);
   });
 
   async function readFile(file) {
@@ -35,7 +40,26 @@
         for (let i = 1; i <= pdf.numPages && text.length < limit; i++) {
           const page = await pdf.getPage(i);
           const content = await page.getTextContent();
-          text += content.items.map(item => (item.str || '') + (item.hasEOL ? '\n' : ' ')).join('') + '\n';
+          let previousLine;
+          let atLineStart = true;
+          for (const item of content.items) {
+            if (typeof item.str !== 'string') continue;
+            if (atLineStart && item.str.trim()) {
+              const y = item.transform[5];
+              const x = item.transform[4];
+              if (previousLine) {
+                const height = Math.max(previousLine.height, item.height, 1);
+                const paragraphBreak = Math.abs(previousLine.y - y) > height * 1.65
+                  || x - previousLine.x > height;
+                text += paragraphBreak ? '\n\n' : ' ';
+              }
+              previousLine = { x, y, height: item.height };
+              atLineStart = false;
+            }
+            text += item.str;
+            if (item.hasEOL) atLineStart = true;
+          }
+          text += '\n\n';
         }
         return text;
       } finally {
@@ -54,7 +78,7 @@
           if (node.localName === 'tab') return '\t';
           return node.localName === 'br' ? '\n' : '';
         }).join('')
-      ).join('\n');
+      ).join('\n\n');
     }
     throw new Error('TXT, PDF 또는 DOCX 파일을 선택해 주세요.');
   }
@@ -75,7 +99,7 @@
     const body = template.content;
     body.querySelectorAll('script,style,head,title,nav,footer,header,noscript,[hidden]').forEach(el => el.remove());
     const article = body.querySelector('article') || body.querySelector('main') || body;
-    article.querySelectorAll('br,p,div,li,h1,h2,h3,section').forEach(el => el.after('\n'));
+    article.querySelectorAll('br,p,div,li,h1,h2,h3,section').forEach(el => el.after(el.tagName === 'BR' ? '\n' : '\n\n'));
     return article.textContent.trim();
   }
 
@@ -83,17 +107,24 @@
     const ticket = ++revision;
     const mode = form.querySelector('[aria-selected="true"]').id;
     const address = urlInput.value.trim();
+    status.classList.remove('upload-success');
     status.textContent = '텍스트를 확인하고 있어요…';
     try {
       let text = input.value;
       if (mode === 'tab-link') text = await readLink();
-      if (mode === 'tab-file') text = await readFile(fileInput.files[0]);
+      const file = fileInput.files[0];
+      if (mode === 'tab-file') text = loadedFile?.file === file && file ? loadedFile.text : await readFile(file);
       if (ticket !== revision) return;
-      if (!text.trim()) throw new Error('읽을 글이 없어요. 텍스트를 직접 입력해 주세요.');
+      text = text.trim().replace(/\r\n?/g, '\n');
+      if (!text) throw new Error('읽을 글이 없어요. 텍스트를 직접 입력해 주세요.');
       text = text.slice(0, limit).replace(/[\uD800-\uDBFF]$/, '');
       if (mode === 'tab-link') loadedLink = { address, text };
+      if (mode === 'tab-file') loadedFile = { file, text };
       if (!submit) {
-        status.textContent = '본문을 불러왔어요. 변환하기를 눌러 주세요.';
+        status.classList.toggle('upload-success', mode === 'tab-file');
+        status.textContent = mode === 'tab-file'
+          ? file.name + ' 파일이 정상적으로 업로드되었어요. 변환하기를 눌러 주세요.'
+          : '본문을 불러왔어요. 변환하기를 눌러 주세요.';
         return;
       }
       try {
