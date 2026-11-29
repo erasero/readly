@@ -140,10 +140,10 @@
     }
 
 
-
     confirmSentenceBtn.addEventListener("click", () => {
     if (window.ReadlyWriting) {
         window.ReadlyWriting.confirmSentence();
+        clearSuggestions();
     }
 });
 
@@ -395,7 +395,8 @@
     window.ReadlySpellcheck = {
         renderHighlight,
         applyAccepted,
-        getSuggestionCount
+        getSuggestionCount,
+        clearSuggestions
     };
 
 

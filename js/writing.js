@@ -1,7 +1,6 @@
 const sentenceInput = document.getElementById("sentence");
 const sentenceCount = document.getElementById("sentenceCount");
 const resultList = document.getElementById("resultList");
-const editorCount = document.getElementById("editorCount");
 const sentenceLabel = document.getElementById("sentenceLabel");
 const sentenceHighlight = document.getElementById("sentenceHighlight");
 const copyResultBtn = document.getElementById("copyResultBtn");
@@ -23,7 +22,7 @@ function updateTextSpacing() {
     const letterValue = Number(letterSpacingRange.value);
     const lineValue = Number(lineHeightRange.value);
 
-    // 자간: 0.5px ~ 3px
+    // 자간: 0.5px ~ 2px
     const letterSpacing = 0.5 + letterValue * 0.25;
 
     // 행간: 1.3 ~ 1.9
@@ -55,14 +54,7 @@ function updateCharCount() {
 }
 
 function updateSentenceHighlight() {
-     if (window.ReadlySpellcheck) {
-        window.ReadlySpellcheck.renderHighlight(
-            sentenceHighlight,
-            sentenceInput.value
-        );
-    } else {
-        sentenceHighlight.textContent = sentenceInput.value;
-    }
+    sentenceHighlight.textContent = sentenceInput.value;
     // 스크롤 위치도 동기화
     sentenceHighlight.scrollTop = sentenceInput.scrollTop;
 }
@@ -150,18 +142,13 @@ function loadSentence(id) {
     // 안내 문구 변경
     sentenceHintText.textContent =
         "문장을 수정한 뒤 Enter를 누르면 기존 문장이 교체돼요.";
-
-    sentenceInput.dispatchEvent(new Event("input", {
-        bubbles: true
-    }));
 }
 
 function confirmSentence() {
-
     let text = sentenceInput.value;
 
     if (window.ReadlySpellcheck) {
-        text = window.ReadlySpellcheck.applyAccepted(text);
+    text = window.ReadlySpellcheck.applyAccepted(text);
     }
     text = text.trim();
 
@@ -202,14 +189,11 @@ function confirmSentence() {
     // 글자 수 갱신
     updateCharCount();
     updateSentenceHighlight();
+    clearSuggestions();
 
     // 안내 문구 초기화
     sentenceHintText.textContent =
         "Enter를 누르면 문장이 작성 결과에 추가돼요.";
-
-    sentenceInput.dispatchEvent(new Event("input", {
-        bubbles: true
-    }));
 
     sentenceInput.focus();
 }
@@ -323,6 +307,9 @@ readResultBtn.addEventListener("click", () => {
     readResultBtn.textContent = "읽기 중지";
 });
 
+updateCharCount();
+updateSentenceLabel();
+renderSentences();
 
 const SpeechRecognition =
     window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -436,13 +423,5 @@ if (SpeechRecognition) {
 
 window.ReadlyWriting = {
     updateResultCount,
-    updateSentenceHighlight,
-    updateCharCount,
-    renderSentences,
-    loadSentence,
     confirmSentence
 };
-
-updateCharCount();
-updateSentenceLabel();
-renderSentences();
