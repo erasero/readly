@@ -1,7 +1,6 @@
 const sentenceInput = document.getElementById("sentence");
 const sentenceCount = document.getElementById("sentenceCount");
 const resultList = document.getElementById("resultList");
-const editorCount = document.getElementById("editorCount");
 const sentenceLabel = document.getElementById("sentenceLabel");
 const sentenceHighlight = document.getElementById("sentenceHighlight");
 const copyResultBtn = document.getElementById("copyResultBtn");
@@ -146,7 +145,12 @@ function loadSentence(id) {
 }
 
 function confirmSentence() {
-    const text = sentenceInput.value.trim();
+    let text = sentenceInput.value;
+
+    if (window.ReadlySpellcheck) {
+    text = window.ReadlySpellcheck.applyAccepted(text);
+    }
+    text = text.trim();
 
     // 빈 문장은 확정하지 않음
     if (text === "") {
@@ -189,6 +193,8 @@ function confirmSentence() {
     // 안내 문구 초기화
     sentenceHintText.textContent =
         "Enter를 누르면 문장이 작성 결과에 추가돼요.";
+
+    sentenceInput.focus();
 }
 
 
@@ -200,9 +206,6 @@ function updateResultCount() {
     for (let i = 0; i < sentences.length; i++) {
         totalLength += sentences[i].text.length;
     }
-
-    editorCount.textContent =
-        `${sentences.length}문장 · ${totalLength}자 · 교정 제안 0개`;
 
     // 다음 입력할 문장 번호
     sentenceLabel.textContent = `문장 ${sentences.length + 1}`;
@@ -416,3 +419,8 @@ if (SpeechRecognition) {
         alert("현재 브라우저에서는 음성 입력을 지원하지 않습니다. Chrome 또는 Edge를 이용해 주세요.");
     });
 }
+
+window.ReadlyWriting = {
+    updateResultCount,
+    confirmSentence
+};
