@@ -5,14 +5,6 @@
    Mobile First
    ========================= */
 
-/* 헤더 및 푸터 */
-.site-header {
-  height: 3rem;
-}
-
-.site-footer {
-  height: 1.5rem;
-}
 
 /* 메인 영역 */
 .color-upload {
@@ -191,13 +183,6 @@
 
 @media (min-width: 768px) {
 
-  .site-header {
-    height: 3.5rem;
-  }
-
-  .site-footer {
-    height: 2rem;
-  }
 
   .color-upload {
     padding: 1rem 0;
@@ -278,10 +263,6 @@
    ========================= */
 
 @media (min-width: 1024px) {
-
-  .site-header {
-    height: 4rem;
-  }
 
   .color-upload {
     padding: 1.5rem 0;
