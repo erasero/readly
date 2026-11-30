@@ -225,6 +225,13 @@
   background-color: var(--color-primary-soft);
   color: var(--color-ink);
 }
+
+
+#reading-text.is-guided.shows-word .sentence-item.is-current .word-item.is-current-word {
+  border-radius: 4px;
+  background-color: var(--color-surface);
+  box-shadow: 0 0 0 2px var(--color-primary);
+}
 /* 읽기 가이드 */
 
 /* 소리로 듣기(TTS) 안내 문구 (js/tts.js) */
@@ -368,7 +375,18 @@
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 1.5rem 2.75rem;
+    gap: 0.75rem 2.75rem; /* 줄 사이에 줄 바꿈용 빈 줄이 끼어 간격이 두 번 들어가므로 절반(원래 1.5rem) */
+  }
+
+  /* 첫 줄: 글꼴·자간·행간, 둘째 줄: 스위치 세 개 */
+  .style-bar::after {
+    content: "";
+    flex-basis: 100%;
+    order: 1;
+  }
+
+  .style-bar .switch {
+    order: 2;
   }
 
   .player-controls {
@@ -396,4 +414,37 @@
     width: 1.75rem;
     height: 1.75rem;
   }
+}
+
+/* 소리로 듣기 버튼 아이콘: 읽는 중에는 일시정지 아이콘 (aria-pressed는 js/tts.js가 바꾼다) */
+#tts-play .tts-icon--pause,
+#tts-play[aria-pressed="true"] .tts-icon--play {
+  display: none;
+}
+
+#tts-play[aria-pressed="true"] .tts-icon--pause {
+  display: block;
+}
+
+
+/* 읽기 가이드가 꺼져 있어 누를 수 없는 스위치(현재 단어 표시)는 흐리게 */
+.style-bar .switch:has(input:disabled) {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.style-bar .switch input:disabled {
+  cursor: not-allowed;
+}
+
+/* 읽기 가이드·현재 단어 표시가 꺼져 쓸 수 없는 이동 버튼은 흐리게 */
+.arrow-btn:disabled,
+#word-prev:disabled,
+#word-next:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.arrow-btn:disabled:hover .arrow-btn__shape {
+  fill: var(--color-surface);
 }

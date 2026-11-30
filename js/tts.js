@@ -63,13 +63,14 @@
     playButton.setAttribute('aria-pressed', String(playing));
   }
 
-  // index번 문장을 읽는다. 다 읽으면 다음 문장으로 넘어간다.
-  function speak(index) {
+  // index번 문장을 word번 단어부터 읽는다. 다 읽으면 다음 문장으로 넘어간다.
+  function speak(index, word = 0) {
     synth.cancel();
-    guide.goTo(index, 'tts');
+    guide.goTo(index, 'tts', word);
+    const offset = guide.wordStart(index, word); // 문장 안에서 읽기 시작하는 글자 위치
     const text = guide.textAt(index);
     const lang = languageOf(text);
-    const next = new SpeechSynthesisUtterance(text);
+    const next = new SpeechSynthesisUtterance(text.slice(offset));
     next.lang = lang;
     next.voice = voiceFor(lang);
     next.rate = Number(rateInput.value) / 10;
@@ -84,6 +85,12 @@
       }
     });
 
+    // 읽는 단어 위치를 알려 주면 읽기 가이드의 지금 단어도 따라간다. (음성에 따라 알려 주지 않을 수 있다)
+    next.addEventListener('boundary', event => {
+      if (utterance !== next || event.name !== 'word') return;
+      guide.followWord(offset + event.charIndex);
+    });
+    
     next.addEventListener('error', event => {
       if (utterance !== next) return;
       // 멈춤·다른 문장으로 이동할 때 생기는 중단은 오류가 아니다.
@@ -99,13 +106,15 @@
   function play() {
     status.textContent = '';
     setPlaying(true);
-    // 끝까지 다 읽은 뒤 다시 누르면 처음부터, 아니면 지금 문장부터 읽는다.
+    // 끝까지 다 읽은 뒤 다시 누르면 처음부터, 아니면 지금 문장의 지금 단어부터 읽는다.
     const start = finished ? 0 : guide.current;
+    // 현재 단어 표시가 꺼져 있으면 지금 문장의 처음부터 읽는다.
+    const word = finished || !guide.showsWord ? 0 : guide.currentWord;
     finished = false;
-    speak(start);
+    speak(start, word);
   }
 
-  // 일시정지: 소리를 멈추고, 다시 누르면 지금 문장의 처음부터 읽는다.
+  // 일시정지: 소리를 멈추고, 다시 누르면 지금 단어부터 읽는다.
   function pause() {
     setPlaying(false);
     utterance = null;
@@ -114,10 +123,14 @@
 
   playButton.addEventListener('click', () => (isPlaying ? pause() : play()));
 
-  // 읽는 중에 앞/뒤 문장 버튼으로 옮기면, 옮긴 문장부터 다시 읽는다.
+  // 읽는 중에 문장·단어를 옮기면, 옮긴 위치(지금 문장의 지금 단어)부터 다시 읽는다.
   output.addEventListener('readly:sentence-change', event => {
     finished = false;
-    if (isPlaying && event.detail.source !== 'tts') speak(event.detail.index);
+    if (isPlaying && event.detail.source !== 'tts') speak(event.detail.index, guide.currentWord);
+  });
+  output.addEventListener('readly:word-change', event => {
+    finished = false;
+    if (isPlaying) speak(event.detail.index, event.detail.word);
   });
 
   // Space 키로 재생/일시정지. 입력 칸이나 버튼에 커서가 있을 때는 원래 동작을 따른다.
