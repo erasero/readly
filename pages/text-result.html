@@ -31,8 +31,14 @@
         </span>
         <h1 class="page-title">텍스트 변환 결과</h1>
         <div class="page-actions">
-          <a class="btn btn--gray" href="text-upload.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>텍스트 추가</a>
-          <button class="btn btn--gray" type="button" id="pdf-download"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>PDF 다운로드</button>
+          <span class="tooltip">
+            <a class="btn btn--gray" href="text-upload.html" aria-describedby="tip-add"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>텍스트 추가</a>
+            <span class="tooltip__text" id="tip-add" role="tooltip">새로운 텍스트를 입력해요. (최대 1,000자)</span>
+          </span>
+          <span class="tooltip">
+            <button class="btn btn--gray" type="button" id="pdf-download" aria-describedby="tip-pdf"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>PDF 다운로드</button>
+            <span class="tooltip__text" id="tip-pdf" role="tooltip">변환된 텍스트를 PDF로 내려받아요.<br>헷갈리는 글자 강조는 켜져 있으면 함께 저장되고, 읽기 가이드와 현재 단어 표시는 저장되지 않아요.</span>
+          </span>
         </div>
       </div>
     </section>
