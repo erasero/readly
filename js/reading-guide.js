@@ -5,9 +5,9 @@
   const output = document.querySelector('#reading-text');
   const guideToggle = document.querySelector('#reading-guide');
   const wordToggle = document.querySelector('#word-highlight'); // 현재 단어 표시 스위치
-  const prevButton = document.querySelector('.arrow-btn--left');
-  const nextButton = document.querySelector('.arrow-btn--right');
-  const wordPrevButton = document.querySelector('#word-prev'); // 단어 이동 버튼(오지우님이 만들 예정). 없으면 null
+  const prevButton = document.querySelector('#sentence-prev');
+  const nextButton = document.querySelector('#sentence-next');
+  const wordPrevButton = document.querySelector('#word-prev'); // 앞/뒤 단어 버튼
   const wordNextButton = document.querySelector('#word-next');
   if (!output || !guideToggle || !prevButton || !nextButton) return;
 
@@ -196,7 +196,7 @@
   wordToggle?.addEventListener('change', update);
   if (wordToggle && !guideToggle.checked) wordToggle.checked = false;
 
-  // 단어 이동 버튼(오지우님이 만들 예정). 아직 없으면 건너뛴다.
+  // 앞/뒤 단어 버튼
   wordPrevButton?.addEventListener('click', () => moveWord(-1));
   wordNextButton?.addEventListener('click', () => moveWord(1));
 
