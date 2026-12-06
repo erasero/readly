@@ -1,4 +1,4 @@
-import {daltonizeImageData} from "./video-daltonize.js";
+import {daltonizeVideoFrame} from "./video-daltonize.js";
 
 export function createVideoProcessor(videoElement, canvasElement, colorType){
     const ctx = canvasElement.getContext('2d', {willReadFrequently: true});
@@ -7,6 +7,7 @@ export function createVideoProcessor(videoElement, canvasElement, colorType){
 
     const supportsRVFC = 'requestVideoFrameCallback' in HTMLVideoElement.prototype;
 
+    
     function renderSingleFrame(){
         if(videoElement.readyState < 2){
             return;
@@ -19,23 +20,13 @@ export function createVideoProcessor(videoElement, canvasElement, colorType){
 
         if(!isOriginalMode){
             const frameData = ctx.getImageData(0, 0, width, height);
-            let strength = 0.0;
 
-            if(colorType === "protan"){
-                strength = 3.5;
-            }
-            else if(colorType === "deutan"){
-                strength = 8.0;
-            }
-            else if(colorType === "tritan"){
-                strength = 5.0;
-            }
+            const convertedData = daltonizeVideoFrame(frameData, colorType);
 
-            const convertedData = daltonizeImageData(frameData, colorType, {strength});
-            
             ctx.putImageData(convertedData, 0, 0);
         }
     }
+
 
     function frameLoop(){
         if(!isRunning){
@@ -79,7 +70,7 @@ export function createVideoProcessor(videoElement, canvasElement, colorType){
         videoElement.currentTime = Math.min(0.001, videoElement.duration || 0);
     });
 
-    videoElement.addEventListener('loaddeddata', renderSingleFrame);
+    videoElement.addEventListener('loadeddata', renderSingleFrame);
     videoElement.addEventListener('play', startLoop);
     videoElement.addEventListener('seeked', renderSingleFrame);
 

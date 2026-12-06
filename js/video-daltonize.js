@@ -159,3 +159,14 @@ export function daltonizeImageData(imageData, colorType = "all", options = {}) {
 
     return imageData;
 }
+
+
+export function daltonizeVideoFrame(imageData, colorType) {
+    const strengths = {
+        protan: 3.5,
+        deutan: 8.0,
+        tritan: 5.0
+    };
+
+    return daltonizeImageData(imageData, colorType, {strength: strengths[colorType] ?? 0.7});
+}
