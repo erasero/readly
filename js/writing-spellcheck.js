@@ -57,7 +57,7 @@
     function renderSuggestions() {
         suggestionsList.replaceChildren();
 
-        suggestionsTitle.querySelector("#suggestionsCount").textContent =
+        suggestionsTitle.querySelector("span").textContent =
     `- ${suggestions.length}개`;
 
         suggestionsEmpty.hidden = suggestions.length > 0;
